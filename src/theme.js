@@ -1,43 +1,40 @@
 import { createTheme } from '@mui/material/styles'
 
-// 재잘재잘 숲속 친구: 노랑·연두는 면과 장식에, 글자는 짙은 숲색으로 쓴다.
+// 소프트 파스텔 클라우드: 레퍼런스(references/cloud-storage/소프트-파스텔-클라우드.md) 기준.
+// 배경은 하늘색/크림 파스텔, 글자는 짙은 남색 계열, CTA는 선명한 블루로 대비를 준다.
 const theme = createTheme({
   colorSchemes: {
     light: {
       palette: {
-        primary: { main: '#2E6B34', contrastText: '#FFFFFF' },
-        secondary: { main: '#FFD43B', contrastText: '#2A3B1F' },
-        background: { default: '#FFFBEA', paper: '#FFFFFF' },
-        text: { primary: '#22351C', secondary: '#4A5E3F' },
-        forest: {
-          sun: '#FFD43B',
-          sunSoft: '#FFF1B8',
-          leaf: '#A8E063',
-          leafSoft: '#E4F7CC',
-          leafDeep: '#5B9A35',
-          trunk: '#8A5A3B',
-          bubble: '#FFFFFF',
-          bubbleMine: '#E4F7CC',
-          sky: '#FFFBEA',
+        primary: { main: '#3D6EF6', contrastText: '#FFFFFF' },
+        secondary: { main: '#4FC9A8', contrastText: '#0C2A22' },
+        background: { default: '#EAF4FD', paper: '#FFFFFF' },
+        text: { primary: '#1F2430', secondary: '#5C6577' },
+        cloud: {
+          sky: '#EAF4FD',
+          skySoft: '#D6ECFF',
+          pink: '#FFD9E6',
+          yellow: '#FFF1B8',
+          mint: '#CFF5E7',
+          lavender: '#E6DEFF',
+          cardShadow: 'rgba(61, 110, 246, 0.12)',
         },
       },
     },
     dark: {
       palette: {
-        primary: { main: '#A8E063', contrastText: '#16240F' },
-        secondary: { main: '#F2C94C', contrastText: '#16240F' },
-        background: { default: '#14211A', paper: '#1D3024' },
-        text: { primary: '#F3F8EA', secondary: '#C4D6B5' },
-        forest: {
-          sun: '#F2C94C',
-          sunSoft: '#3A3820',
-          leaf: '#7DB84E',
-          leafSoft: '#24402B',
-          leafDeep: '#4F8A35',
-          trunk: '#6E4A33',
-          bubble: '#1D3024',
-          bubbleMine: '#2B4A2F',
-          sky: '#14211A',
+        primary: { main: '#6E93FF', contrastText: '#0D1526' },
+        secondary: { main: '#4FC9A8', contrastText: '#0C2A22' },
+        background: { default: '#121826', paper: '#1B2436' },
+        text: { primary: '#EAF0FB', secondary: '#AEB9D1' },
+        cloud: {
+          sky: '#121826',
+          skySoft: '#1C2740',
+          pink: '#3B2630',
+          yellow: '#3A341E',
+          mint: '#1E352F',
+          lavender: '#29264A',
+          cardShadow: 'rgba(0, 0, 0, 0.35)',
         },
       },
     },
