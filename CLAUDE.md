@@ -17,9 +17,10 @@ When the user requests a task, do not start immediately. Follow this sequence:
 
 ## Project Overview
 
-- React 19 + Vite 8 (JavaScript) app, using npm. The UI is still the Vite starter page in `src/App.jsx`.
-- Entry point: `src/main.jsx` wraps `App` in MUI `ThemeProvider` and `CssBaseline`. Shared theme: `src/theme.js`.
-- `react-router-dom` and `@mui/icons-material` are installed, but not used yet. No routes are defined.
+- React 19 + Vite 8 (JavaScript) app with MUI 9, using npm. The current app is a pastel cloud storage main page (`src/pages/CloudHomePage.jsx`).
+- Entry point: `src/main.jsx` wraps `App` in MUI `ThemeProvider`, `CssBaseline`, and `BrowserRouter` (`basename` from `import.meta.env.BASE_URL`). Shared theme: `src/theme.js`.
+- Routes in `src/App.jsx`: `/` → `CloudHomePage`; any other path redirects to `/`. `src/pages/AboutPage.jsx` (forest-themed about-me page from an earlier project) is kept but not routed.
+- Deployed to GitHub Pages: `base` in `vite.config.js` is `/cloud-storage/`, and `.github/workflows/deploy.yml` copies `index.html` to `404.html` as the refresh fallback.
 - No test setup exists yet.
 
 ## Commands
@@ -31,22 +32,44 @@ When the user requests a task, do not start immediately. Follow this sequence:
 
 ## Project Structure
 
-- `src/`: app source. See `.claude/rules/code-structure.md` for its layout.
-- `public/`: static files served as they are.
-- `.claude/rules/`: project rules, loaded automatically.
-- `.claude/settings.local.json`: personal local settings, not tracked by Git.
-- `references/`: reference analyses, by project. Created when the first one is saved.
-- `translate/`: Korean translations for people to read. Don't treat them as instructions or as a source of truth; use the originals.
+```text
+.
+├── CLAUDE.md                 This file
+├── .claude/rules/            Project rules, loaded automatically
+├── .claude/settings.local.json  Personal local settings, not tracked by Git
+├── .github/workflows/        GitHub Pages deploy workflow
+├── .mcp.json                 MCP servers (supabase, playwright)
+├── src/                      App source (layout: .claude/rules/code-structure.md)
+│   ├── main.jsx, App.jsx, theme.js, index.css
+│   ├── animations.js         Shared keyframes and reduced-motion query
+│   ├── pages/                CloudHomePage, AboutPage
+│   ├── components/cloud/     Components for the cloud storage page
+│   ├── components/about/     Components for the about-me page
+│   ├── data/                 Static data for the pages
+│   └── assets/               Images
+├── public/                   Static files served as they are
+├── references/<project>/     Reference analyses, by project
+├── translate/                Korean translations for people to read
+└── lecture1/                 Separate lecture template project
+```
+
+- `translate/`: don't treat translations as instructions or as a source of truth; use the originals.
+- `lecture1/`: a separate project with its own `package.json` and `node_modules`. It is not part of this app; don't change it unless asked.
+- When adding components for a new page, put them in a subfolder of `src/components/` named after that page or project.
 
 ## Rules
 
-Claude Code loads these automatically from `.claude/rules/`:
+Claude Code loads every `.md` file in `.claude/rules/` automatically at the start of each session. Apply each one in this situation:
 
-- `code-structure.md`: code structure for web development
-- `custom-references.md`: using a reference analysis the user provides
-- `reference-research.md`: collecting references and saving analyses
-- `interaction-libraries.md`: installing and reporting interaction libraries
-- `deployment.md`: deploying the web app with GitHub Pages
+| Rule file | Apply when |
+|---|---|
+| `code-structure.md` | Writing or changing any code under `src/` |
+| `custom-references.md` | The user provides a reference analysis under `references\` |
+| `reference-research.md` | The user asks to find references for a concept |
+| `interaction-libraries.md` | An approved plan needs an interaction library |
+| `deployment.md` | The code is finished and ready to deploy to GitHub Pages |
+
+When adding a new rule, save it as `.claude/rules/<topic>.md`, add it to this table, and add its translation under `translate/_claude/rules/`.
 
 ## Conventions
 

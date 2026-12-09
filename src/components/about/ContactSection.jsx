@@ -3,7 +3,7 @@ import Stack from '@mui/material/Stack'
 import EmailRounded from '@mui/icons-material/EmailRounded'
 import GitHub from '@mui/icons-material/GitHub'
 import Instagram from '@mui/icons-material/Instagram'
-import { bounce, reducedMotion } from '../animations.js'
+import { bounce, reducedMotion } from '../../animations.js'
 
 const ICONS = {
   email: EmailRounded,

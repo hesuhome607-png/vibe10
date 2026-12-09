@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box'
-import { bounce, popIn, reducedMotion } from '../animations.js'
+import { bounce, popIn, reducedMotion } from '../../animations.js'
 
 // CSS로 그린 말풍선. tilt는 살짝 기울이는 각도(deg)다.
 function ChatBubble({ children, tilt = 0, footer }) {

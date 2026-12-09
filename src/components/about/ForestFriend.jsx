@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Box from '@mui/material/Box'
 import ButtonBase from '@mui/material/ButtonBase'
 import Typography from '@mui/material/Typography'
-import { float, hop, reducedMotion } from '../animations.js'
+import { float, hop, reducedMotion } from '../../animations.js'
 
 function Squirrel() {
   return (

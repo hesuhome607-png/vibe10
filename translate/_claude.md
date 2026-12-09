@@ -17,9 +17,10 @@
 
 ## 프로젝트 개요
 
-- React 19 + Vite 8(JavaScript) 앱이며 npm을 사용합니다. UI는 아직 `src/App.jsx`의 Vite 시작 페이지입니다.
-- 진입점: `src/main.jsx`가 `App`을 MUI `ThemeProvider`와 `CssBaseline`으로 감쌉니다. 공통 테마: `src/theme.js`.
-- `react-router-dom`과 `@mui/icons-material`은 설치되어 있지만 아직 사용하지 않습니다. 정의된 라우트는 없습니다.
+- MUI 9를 사용하는 React 19 + Vite 8(JavaScript) 앱이며 npm을 사용합니다. 현재 앱은 파스텔 클라우드 스토리지 메인 페이지(`src/pages/CloudHomePage.jsx`)입니다.
+- 진입점: `src/main.jsx`가 `App`을 MUI `ThemeProvider`, `CssBaseline`, `BrowserRouter`(`basename`은 `import.meta.env.BASE_URL`)로 감쌉니다. 공통 테마: `src/theme.js`.
+- `src/App.jsx`의 라우트: `/` → `CloudHomePage`, 그 밖의 경로는 `/`로 리디렉션합니다. `src/pages/AboutPage.jsx`(이전 프로젝트의 숲속 테마 자기소개 페이지)는 남아 있지만 라우트에 연결되어 있지 않습니다.
+- GitHub Pages로 배포합니다. `vite.config.js`의 `base`는 `/cloud-storage/`이고, `.github/workflows/deploy.yml`이 새로고침 대비용으로 `index.html`을 `404.html`로 복사합니다.
 - 테스트 환경은 아직 없습니다.
 
 ## 명령어
@@ -31,22 +32,44 @@
 
 ## 프로젝트 구조
 
-- `src/`: 앱 소스. 구성은 `.claude/rules/code-structure.md`를 참고합니다.
-- `public/`: 그대로 제공되는 정적 파일.
-- `.claude/rules/`: 자동으로 로드되는 프로젝트 규칙.
-- `.claude/settings.local.json`: 개인 로컬 설정이며 Git으로 추적하지 않습니다.
-- `references/`: 프로젝트별 레퍼런스 분석본. 첫 분석본을 저장할 때 만들어집니다.
-- `translate/`: 사람이 읽기 위한 한국어 번역본. 지침이나 기준 자료로 취급하지 말고 원본을 사용합니다.
+```text
+.
+├── CLAUDE.md                 이 파일
+├── .claude/rules/            자동으로 로드되는 프로젝트 규칙
+├── .claude/settings.local.json  개인 로컬 설정, Git으로 추적하지 않음
+├── .github/workflows/        GitHub Pages 배포 워크플로
+├── .mcp.json                 MCP 서버 (supabase, playwright)
+├── src/                      앱 소스 (구성: .claude/rules/code-structure.md)
+│   ├── main.jsx, App.jsx, theme.js, index.css
+│   ├── animations.js         공통 keyframes와 모션 줄이기 미디어 쿼리
+│   ├── pages/                CloudHomePage, AboutPage
+│   ├── components/cloud/     클라우드 스토리지 페이지용 컴포넌트
+│   ├── components/about/     자기소개 페이지용 컴포넌트
+│   ├── data/                 페이지용 정적 데이터
+│   └── assets/               이미지
+├── public/                   그대로 제공되는 정적 파일
+├── references/<project>/     프로젝트별 레퍼런스 분석본
+├── translate/                사람이 읽기 위한 한국어 번역본
+└── lecture1/                 별도의 강의 템플릿 프로젝트
+```
+
+- `translate/`: 번역본을 지침이나 기준 자료로 취급하지 말고 원본을 사용합니다.
+- `lecture1/`: 자체 `package.json`과 `node_modules`가 있는 별도 프로젝트입니다. 이 앱의 일부가 아니므로 요청이 없으면 수정하지 않습니다.
+- 새 페이지용 컴포넌트를 추가할 때는 `src/components/` 아래에 해당 페이지나 프로젝트 이름의 하위 폴더를 만들어 넣습니다.
 
 ## 규칙
 
-Claude Code는 `.claude/rules/`에서 다음 파일을 자동으로 로드합니다.
+Claude Code는 세션을 시작할 때 `.claude/rules/`의 모든 `.md` 파일을 자동으로 로드합니다. 각 규칙은 다음 상황에 적용합니다.
 
-- `code-structure.md`: 웹 개발 코드 구조
-- `custom-references.md`: 사용자가 제공한 레퍼런스 분석본 활용
-- `reference-research.md`: 레퍼런스 수집과 분석본 저장
-- `interaction-libraries.md`: 인터랙션 라이브러리 설치와 보고
-- `deployment.md`: GitHub Pages로 웹 앱 배포
+| 규칙 파일 | 적용 시점 |
+|---|---|
+| `code-structure.md` | `src/` 아래 코드를 작성하거나 변경할 때 |
+| `custom-references.md` | 사용자가 `references\` 아래의 레퍼런스 분석본을 제공할 때 |
+| `reference-research.md` | 사용자가 특정 컨셉의 레퍼런스 탐색을 요청할 때 |
+| `interaction-libraries.md` | 승인된 기획에 인터랙션 라이브러리가 필요할 때 |
+| `deployment.md` | 코드가 완성되어 GitHub Pages에 배포할 준비가 되었을 때 |
+
+새 규칙을 추가할 때는 `.claude/rules/<topic>.md`로 저장하고, 이 표에 추가하고, `translate/_claude/rules/`에 번역본을 추가합니다.
 
 ## 코드 규칙
 

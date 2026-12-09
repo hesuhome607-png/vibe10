@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box'
-import { reducedMotion, spin, sway } from '../animations.js'
+import { reducedMotion, spin, sway } from '../../animations.js'
 
 const LEAVES = [
   { top: '14%', left: '6%', size: 28, delay: '0s', color: 'forest.leaf' },

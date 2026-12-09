@@ -4,7 +4,7 @@ import ChatBubbleRounded from '@mui/icons-material/ChatBubbleRounded'
 import CodeRounded from '@mui/icons-material/CodeRounded'
 import Forest from '@mui/icons-material/Forest'
 import PhotoCameraRounded from '@mui/icons-material/PhotoCameraRounded'
-import { bounce, reducedMotion } from '../animations.js'
+import { bounce, reducedMotion } from '../../animations.js'
 
 const ICONS = {
   forest: Forest,

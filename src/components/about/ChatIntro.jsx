@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography'
 import useMediaQuery from '@mui/material/useMediaQuery'
 import DoneAllRounded from '@mui/icons-material/DoneAllRounded'
 import ChatBubble from './ChatBubble.jsx'
-import { blink, reducedMotion } from '../animations.js'
+import { blink, reducedMotion } from '../../animations.js'
 
 const NEXT_MESSAGE_DELAY = 1300
 const TILTS = [-1.5, 1, -0.5, 1.5, -1]
