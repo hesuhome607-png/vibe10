@@ -20,7 +20,7 @@ When the user requests a task, do not start immediately. Follow this sequence:
 - React 19 + Vite 8 (JavaScript) app with MUI 9, using npm. The current app is a pastel cloud storage main page (`src/pages/CloudHomePage.jsx`).
 - Entry point: `src/main.jsx` wraps `App` in MUI `ThemeProvider`, `CssBaseline`, and `BrowserRouter` (`basename` from `import.meta.env.BASE_URL`). Shared theme: `src/theme.js`.
 - Routes in `src/App.jsx`: `/` → `CloudHomePage`; any other path redirects to `/`. `src/pages/AboutPage.jsx` (forest-themed about-me page from an earlier project) is kept but not routed.
-- Deployed to GitHub Pages: `base` in `vite.config.js` is `/cloud-storage/`, and `.github/workflows/deploy.yml` copies `index.html` to `404.html` as the refresh fallback.
+- Deployed to GitHub Pages: `base` in `vite.config.js` is `/vibe10/`, and `.github/workflows/deploy.yml` copies `index.html` to `404.html` as the refresh fallback.
 - No test setup exists yet.
 
 ## Commands

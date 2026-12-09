@@ -3,6 +3,6 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/cloud-storage/',
+  base: '/vibe10/',
   plugins: [react()],
 })

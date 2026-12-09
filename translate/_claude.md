@@ -20,7 +20,7 @@
 - MUI 9를 사용하는 React 19 + Vite 8(JavaScript) 앱이며 npm을 사용합니다. 현재 앱은 파스텔 클라우드 스토리지 메인 페이지(`src/pages/CloudHomePage.jsx`)입니다.
 - 진입점: `src/main.jsx`가 `App`을 MUI `ThemeProvider`, `CssBaseline`, `BrowserRouter`(`basename`은 `import.meta.env.BASE_URL`)로 감쌉니다. 공통 테마: `src/theme.js`.
 - `src/App.jsx`의 라우트: `/` → `CloudHomePage`, 그 밖의 경로는 `/`로 리디렉션합니다. `src/pages/AboutPage.jsx`(이전 프로젝트의 숲속 테마 자기소개 페이지)는 남아 있지만 라우트에 연결되어 있지 않습니다.
-- GitHub Pages로 배포합니다. `vite.config.js`의 `base`는 `/cloud-storage/`이고, `.github/workflows/deploy.yml`이 새로고침 대비용으로 `index.html`을 `404.html`로 복사합니다.
+- GitHub Pages로 배포합니다. `vite.config.js`의 `base`는 `/vibe10/`이고, `.github/workflows/deploy.yml`이 새로고침 대비용으로 `index.html`을 `404.html`로 복사합니다.
 - 테스트 환경은 아직 없습니다.
 
 ## 명령어
