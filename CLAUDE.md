@@ -57,6 +57,7 @@ Claude Code loads these automatically from `.claude/rules/`:
 
 ## Translations
 
+- Translation language: Korean.
 - Keep a Korean translation of every `.md` file under `translate/`, using the same relative path as the original. Copy files already written in Korean as they are.
 - When a `.md` file is created or changed, create or update its translation in the same task.
 - So that Claude Code doesn't load translations as duplicates, write `.claude/` paths as `_claude/` (e.g. `.claude/agents/foo.md` → `translate/_claude/agents/foo.md`) and `CLAUDE.md` files as `_claude.md` (e.g. `CLAUDE.md` → `translate/_claude.md`).

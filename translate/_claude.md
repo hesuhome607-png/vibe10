@@ -57,6 +57,7 @@ Claude Code는 `.claude/rules/`에서 다음 파일을 자동으로 로드합니
 
 ## 번역
 
+- 번역 언어: 한국어.
 - 모든 `.md` 파일의 한국어 번역본을 원본과 같은 상대 경로로 `translate/` 아래에 유지합니다. 이미 한국어로 작성된 파일은 그대로 복사합니다.
 - `.md` 파일을 만들거나 변경하면 같은 작업 안에서 번역본도 만들거나 갱신합니다.
 - Claude Code가 번역본을 중복으로 읽지 않도록 `.claude/` 경로는 `_claude/`로(예: `.claude/agents/foo.md` → `translate/_claude/agents/foo.md`), `CLAUDE.md` 파일은 `_claude.md`로(예: `CLAUDE.md` → `translate/_claude.md`) 저장합니다.

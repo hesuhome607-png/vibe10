@@ -8,6 +8,7 @@ Follow these rules when developing the web app in this project.
 - Use relative imports, because `vite.config.js` defines no path aliases.
 - Follow the Rules of Hooks. Component files export only components; exporting constants is allowed (`.oxlintrc.json`).
 - Manage shared values in `src/theme.js`. For styling, prefer theme values and `sx`, and don't hard-code colors.
+  - Exception: fixed colors inside SVG illustrations (such as character drawings) may be written directly in the SVG.
 - Keep `ThemeProvider` and `CssBaseline` only in `src/main.jsx`.
 - Put the router in `src/main.jsx` and route definitions in `src/App.jsx`.
 - After changing code, run `npm run lint` and `npm run build` and confirm both pass.

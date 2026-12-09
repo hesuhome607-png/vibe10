@@ -8,6 +8,7 @@
 - `vite.config.js`에 경로 별칭이 없으므로 상대 경로로 import합니다.
 - Hook 규칙을 지킵니다. 컴포넌트 파일에서는 컴포넌트만 export하며, 상수 export는 허용됩니다(`.oxlintrc.json`).
 - 공통 값은 `src/theme.js`에서 관리합니다. 스타일은 theme 값과 `sx`를 우선 사용하고, 색상을 하드코딩하지 않습니다.
+  - 예외: SVG 일러스트(캐릭터 그림 등) 안의 고정 색상은 SVG에 직접 작성할 수 있습니다.
 - `ThemeProvider`와 `CssBaseline`은 `src/main.jsx`에만 둡니다.
 - 라우터는 `src/main.jsx`에, 라우트 정의는 `src/App.jsx`에 둡니다.
 - 코드를 변경한 후 `npm run lint`와 `npm run build`를 실행해 둘 다 통과하는지 확인합니다.
